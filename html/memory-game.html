@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Match Game</title>
+    <style>
+        :root {
+        --bg: #efe8dc;
+        --card-back: #2D6A4F;
+        --card-front: #ffffff;
+        --matched: #dcfce7;
+        --matched-border: #16a34a;
+        --text: #111827;
+        --accent: #033651;
+        }
+
+        * {
+        box-sizing: border-box;
+        }
+
+        body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem 1rem;
+        }
+
+        header {
+        text-align: center;
+        max-width: 600px;
+        margin-bottom: 1.5rem;
+        }
+
+        h1 {
+        margin: 0 0 0.5rem;
+        font-size: 2rem;
+        }
+
+        .controls {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+        }
+
+        .stats {
+         display: flex;
+        gap: 1.25rem;
+        font-weight: 600;
+        }
+
+        button {
+        background-color: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 0.6rem 1.1rem;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        }
+
+        button:hover {
+        opacity: 0.92;
+        }
+
+        .board {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(70px, 110px));
+        gap: 0.85rem;
+        margin: 1rem 0 1.5rem;
+        }
+
+        .board.easy {
+        grid-template-columns: repeat(4, minmax(70px, 105px));
+        }
+
+        .board.medium {
+        grid-template-columns: repeat(4, minmax(70px, 105px));
+        }
+
+        .board.hard {
+        grid-template-columns: repeat(6, minmax(60px, 95px));
+        }
+
+        .card {
+        aspect-ratio: 1 / 1;
+        border-radius: 12px;
+        border: 2px solid transparent;
+        background-color: var(--card-back);
+        color: transparent;
+        font-size: 2rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+
+        .card:hover:not(.revealed):not(.matched) {
+        transform: translateY(-2px);
+        }
+
+        .card.revealed {
+        background-color: var(--card-front);
+        color: var(--text);
+        border-color: #cbd5e1;
+        }
+
+        .card.matched {
+        background-color: var(--matched);
+        color: var(--text);
+        border-color: var(--matched-border);
+        cursor: default;
+        }
+
+        .status-msg {
+        min-height: 1.5rem;
+        font-weight: 600;
+        color: #15803d;
+        margin-bottom: 1rem;
+        }
+
+        .back-link {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+        }
+
+        .back-link:hover {
+        text-decoration: underline;
+        }
+
+        .difficulty-group {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-weight: 600;
+        }
+
+        select {
+        padding: 0.55rem 0.75rem;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background-color: #ffffff;
+        color: var(--text);
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Memory Match</h1>
+        <p>Flip two cards at a time to find all matching pairs.</p>
+        <div class="controls">
+            <div class="difficulty-group">
+                <label for="difficulty-select">Difficulty:</label>
+                <select id="difficulty-select">
+                    <option value="easy">Easy (6 Pairs)</option>
+                    <option value="medium" selected>Medium (8 Pairs)</option>
+                    <option value="hard">Hard (12 Pairs)</option>
+                </select>
+            </div>
+            <div class="stats">
+                <span>Moves: <span id="moves">0</span></span>
+                <span>Matches: <span id="matches">0</span>/<span id="total-pairs">8</span></span>
+            </div>
+            <button id="restart-btn" type="button">Restart Game</button>
+        </div>
+    </header>
+
+  <div id="status-msg" class="status-msg" aria-live="polite"></div>
+  <main id="board" class="board medium" aria-label="Memory card board"></main>
+
+  <a class="back-link" href="scratch.html">Back to Scratch Page</a>
+
+    <script>
+        const allSymbols = [
+        "★", "♦", "♣", "♠", "▲", "●",
+        "☀", "☾", "✿", "⚡", "⚓", "❖"
+        ];
+
+        const levelConfig = {
+        easy: { pairs: 6, className: "easy" },
+        medium: { pairs: 8, className: "medium" },
+        hard: { pairs: 12, className: "hard" }
+        };
+
+        const boardEl = document.getElementById("board");
+        const movesEl = document.getElementById("moves");
+        const matchesEl = document.getElementById("matches");
+        const totalPairsEl = document.getElementById("total-pairs");
+        const difficultySelect = document.getElementById("difficulty-select");
+        const statusEl = document.getElementById("status-msg");
+        const restartBtn = document.getElementById("restart-btn");
+
+        let flippedCards = [];
+        let lockBoard = false;
+        let moves = 0;
+        let matches = 0;
+        let activePairs = levelConfig.medium.pairs;
+
+        function shuffle(array) {
+        const copy = [...array];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+        }
+
+        function initGame() {
+        const selectedLevel = difficultySelect.value;
+        const config = levelConfig[selectedLevel] || levelConfig.medium;
+        activePairs = config.pairs;
+
+        boardEl.className = `board ${config.className}`;
+        boardEl.innerHTML = "";
+        flippedCards = [];
+        lockBoard = false;
+        moves = 0;
+        matches = 0;
+
+        movesEl.textContent = "0";
+        matchesEl.textContent = "0";
+        totalPairsEl.textContent = String(activePairs);
+        statusEl.textContent = "";
+
+        const chosenSymbols = allSymbols.slice(0, activePairs);
+        const deck = shuffle([...chosenSymbols, ...chosenSymbols]);
+
+        deck.forEach((symbol) => {
+            const card = document.createElement("button");
+            card.type = "button";
+            card.className = "card";
+            card.dataset.symbol = symbol;
+            card.textContent = symbol;
+            card.setAttribute("aria-label", "Hidden card");
+            card.addEventListener("click", () => handleCardClick(card));
+            boardEl.appendChild(card);
+        });
+        }
+
+        function handleCardClick(card) {
+        if (
+            lockBoard ||
+            card === flippedCards[0] ||
+            card.classList.contains("matched")
+        ) {
+            return;
+        }
+
+        card.classList.add("revealed");
+        card.setAttribute("aria-label", `Card showing ${card.dataset.symbol}`);
+        flippedCards.push(card);
+
+        if (flippedCards.length === 2) {
+            moves += 1;
+            movesEl.textContent = String(moves);
+            checkForMatch();
+        }
+        }
+
+        function checkForMatch() {
+        const [first, second] = flippedCards;
+        const isMatch = first.dataset.symbol === second.dataset.symbol;
+
+        if (isMatch) {
+            first.classList.add("matched");
+            second.classList.add("matched");
+            matches += 1;
+            matchesEl.textContent = String(matches);
+            flippedCards = [];
+
+        if (matches === activePairs) {
+          statusEl.textContent = `You matched all ${activePairs} pairs in ${moves} moves!`;
+        }
+        } else {
+            lockBoard = true;
+            setTimeout(() => {
+            first.classList.remove("revealed");
+            second.classList.remove("revealed");
+            first.setAttribute("aria-label", "Hidden card");
+            second.setAttribute("aria-label", "Hidden card");
+            flippedCards = [];
+            lockBoard = false;
+            }, 700);
+        }
+        }
+
+        difficultySelect.addEventListener("change", initGame);
+        restartBtn.addEventListener("click", initGame);
+        initGame();
+    </script>
+</body>
+</html>

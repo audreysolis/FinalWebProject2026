@@ -1,0 +1,253 @@
+/* ==================================
+   DISCOVER NICARAGUA
+   Custom Stylesheet
+   ================================== */
+
+
+/* General Page Styling */
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #efe8dc;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #263238;
+    line-height: 1.7;
+}
+
+
+/* Header Styling */
+
+header {
+    background-color: #012538;
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+
+/* Main Website Title */
+
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* Header Subtitle */
+
+header p {
+    font-size: 1.3rem;
+    margin-top: 0;
+    font-style: italic;
+}
+
+
+/* Main Content Area */
+
+main {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+
+/* Content Sections */
+
+section {
+    background-color: white;
+    padding: 40px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Section Headings */
+
+section h2 {
+    color: #2D6A4F;
+    font-size: 2rem;
+    margin-top: 0;
+}
+
+
+/* Paragraph Styling */
+
+section p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+
+/* Photo Credits */
+
+.photo-credit {
+    font-size: 0.75rem;
+    color: #555555;
+    padding: 5px 15px 15px;
+    line-height: 1.5;
+}
+
+.photo-credit a {
+    color: #2D6A4F;
+    text-decoration: underline;
+}
+
+.photo-credit a:hover {
+    color: #0077B6;
+}
+
+
+/* Two-Column Photo Gallery */
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+    align-items: start;
+}
+
+/* Individual Photo Cards */
+
+.photo-card {
+    background-color: #ffffff;
+    text-align: center;
+    border-radius: 0;
+    overflow: hidden;
+    min-width: 0;
+}
+
+/* Gallery Images */
+
+.photo-card img {
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Destination Headings */
+
+.photo-card h3 {
+    color: #2D6A4F;
+    font-size: 1.2rem;
+    margin: 15px 0 10px;
+}
+
+/* Photo Descriptions */
+
+.photo-card p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    padding: 0 10px;
+    margin-bottom: 15px;
+}
+
+/* Photo Credits */
+
+.photo-card .photo-credit {
+    font-size: 0.7rem;
+    color: #666666;
+    line-height: 1.4;
+    padding: 0 8px;
+    margin-top: 15px;
+}
+
+/* Photo Credit Links */
+
+.photo-credit a {
+    color: #2D6A4F;
+    text-decoration: underline;
+}
+
+/* Responsive Gallery */
+
+@media (max-width: 768px) {
+    .photo-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* YouTube Video Section */
+
+.video-container {
+    max-width: 800px;
+    margin: 30px auto 0;
+    aspect-ratio: 16 / 9;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Tableau Visualization */
+
+.tableau-container {
+    width: 100%;
+    max-width: 100%;
+    margin: 30px auto;
+    overflow-x: auto;
+}
+
+.tableauPlaceholder {
+    width: 100%;
+    max-width: 100%;
+}
+
+.tableau-container .tableauViz {
+    width: 100%;
+    max-width: 100%;
+    height: 1750px;
+}
+
+/* Scratch Page Navigation */
+
+.scratch-navigation {
+    background-color: white;
+    padding: 18px 20px;
+    text-align: center;
+    border-bottom: 2px solid #2D6A4F;
+}
+
+.scratch-navigation a {
+    display: inline-block;
+    color: #2D6A4F;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 8px 15px;
+    font-size: 0.95rem;
+}
+
+.scratch-navigation a:hover {
+    text-decoration: underline;
+}
+
+/* Scratch Page Footer */
+
+.scratch-footer {
+    background-color: #002B40;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.scratch-footer a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.scratch-footer a:hover {
+    text-decoration: underline;
+}
+
+.scratch-footer p {
+    font-size: 0.9rem;
+    margin-top: 15px;
+}

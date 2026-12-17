@@ -1,0 +1,90 @@
+/* Resume Header */
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid #64a19d;
+}
+
+header h1 {
+    color: #212529;
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+header p {
+    color: #6c757d;
+    font-size: 1.1rem;
+}
+
+
+/* Resume Sections */
+
+main section {
+    margin-bottom: 40px;
+}
+
+main h2 {
+    color: #64a19d;
+    font-size: 1.7rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+main h3 {
+    color: #212529;
+    font-size: 1.3rem;
+    margin-top: 20px;
+}
+
+
+/* Paragraphs and Lists */
+
+main p,
+main li {
+    line-height: 1.7;
+}
+
+
+/* Resume Navigation */
+
+.resume-navigation {
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.resume-navigation a {
+    color: #64a19d;
+    font-size: 0.9rem;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.resume-navigation a:hover {
+    color: #467370;
+    text-decoration: underline;
+}
+
+
+/* Back to Top Link */
+
+.resume-footer {
+    text-align: right;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #dee2e6;
+}
+
+.resume-footer a {
+    color: #64a19d;
+    font-size: 0.9rem;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.resume-footer a:hover {
+    color: #467370;
+    text-decoration: underline;
+}
